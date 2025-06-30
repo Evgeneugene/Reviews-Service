@@ -95,10 +95,6 @@ poetry run celery -A app.worker.celery_app worker --loglevel=info
 
 ## API Эндпоинты
 
-1Read file: app/api/schemas.py
-Read file: app/api/routes.py
-Вот точные форматы запросов и ответов для всех API-эндпоинтов, согласно вашим схемам и роутам. Привожу примеры в формате curl для вставки в README.md:
-
 ---
 
 ### 1. Добавить отзыв
@@ -190,11 +186,6 @@ curl http://localhost:8000/status/<task_id>
   "error": "Error message"
 }
 ```
-
----
-
-Если хотите, я могу сразу внести эти curl-примеры и форматы ответов в ваш README.md вместо текущих описаний. Подтвердите или уточните, если нужно что-то особенное по формулировкам!
-
 ---
 
 ## Тестирование
