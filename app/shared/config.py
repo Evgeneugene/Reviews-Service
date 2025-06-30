@@ -35,18 +35,18 @@ class Settings(BaseSettings):
     log_dir: str = Field("/tmp", alias="LOG_DIR")
 
     # --- вычисляемые поля ---------------------------------------------------
-    @computed_field  # type: ignore[override]
-    def database_url(self) -> AnyUrl:   # noqa: D401
+    @computed_field  
+    def database_url(self) -> AnyUrl:  
         return (
             f"postgresql://{self.pg_user}:{self.pg_password}"
             f"@{self.pg_host}:{self.pg_port}/{self.pg_db}"
         )
 
-    @computed_field  # type: ignore[override]
+    @computed_field 
     def celery_broker_url(self) -> AnyUrl:
         return f"redis://{self.redis_host}:{self.redis_port}/0"
 
-    @computed_field  # type: ignore[override]
+    @computed_field 
     def celery_result_backend(self) -> AnyUrl:
         return f"redis://{self.redis_host}:{self.redis_port}/1"
 
