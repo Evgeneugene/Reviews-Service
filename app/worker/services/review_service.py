@@ -50,7 +50,7 @@ class ReviewService:
             try:
                 redis_client = get_redis_client()
                 cached_value = redis_client.get(cache_key)
-            except Exception as cache_exc:  # pragma: no cover – в тестах Redis недоступен
+            except Exception as cache_exc:  
                 logger.warning("Redis недоступен: %s", cache_exc)
                 cached_value = None
 
@@ -79,7 +79,7 @@ class ReviewService:
                 try:
                     # Храним один час
                     redis_client.setex(cache_key, 3600, json.dumps(result))
-                except Exception as cache_exc:  # pragma: no cover
+                except Exception as cache_exc:  
                     logger.warning("Не удалось записать результат в Redis: %s", cache_exc)
 
             return result
